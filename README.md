@@ -1,5 +1,7 @@
 # RepoPilot-demo
 
+[中文说明](README.zh-CN.md)
+
 RepoPilot-demo is a public, interview-ready version of RepoPilot: a coding agent that reads a repository, narrows context, proposes patches, validates them, and retries when the first attempt fails.
 
 ## Overview
