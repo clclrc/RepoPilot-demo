@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "id": "memory_convention_failure_seams",
+      "layer": "repo_conventions",
+      "title": "Repository Failure Seam Map",
+      "task_types": ["bug_fix", "test_generation"],
+      "subsystems": ["checkout", "orders", "inventory", "tests"],
+      "trigger": {
+        "any_keywords": [
+          "rollback",
+          "persistence failure",
+          "persistence fails",
+          "set_fail_next_save",
+          "cancel order",
+          "cancel_order",
+          "submit_order"
+        ]
+      },
+      "priority": 7,
+      "activation_stage": "context",
+      "risk_level": "low",
+      "suggested_files": [],
+      "search_queries": [],
+      "planner_hints": []
+    }
+  ]
+}

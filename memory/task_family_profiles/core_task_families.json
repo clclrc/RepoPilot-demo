@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "id": "memory_profile_feature_add_quote_projection",
+      "layer": "task_family_profiles",
+      "title": "Feature Add Quote Projection",
+      "task_types": ["feature_add"],
+      "subsystems": ["checkout", "pricing", "serialization"],
+      "trigger": {
+        "any_keywords": ["quote", "shipping_fee", "final_total", "customer_tier"]
+      },
+      "priority": 10,
+      "activation_stage": "planner",
+      "risk_level": "low",
+      "task_family": "feature_add.quote_projection",
+      "planner_hints": []
+    },
+    {
+      "id": "memory_profile_feature_add_order_projection",
+      "layer": "task_family_profiles",
+      "title": "Feature Add Order Projection",
+      "task_types": ["feature_add"],
+      "subsystems": ["orders", "audit", "serialization"],
+      "trigger": {
+        "any_keywords": ["order detail", "audit_event_count", "audit_event_types", "warehouse_region"]
+      },
+      "priority": 20,
+      "activation_stage": "planner",
+      "risk_level": "low",
+      "task_family": "feature_add.order_detail_projection",
+      "planner_hints": []
+    },
+    {
+      "id": "memory_profile_bug_fix_transactional_rollback",
+      "layer": "task_family_profiles",
+      "title": "Bug Fix Transactional Rollback",
+      "task_types": ["bug_fix"],
+      "subsystems": ["checkout", "inventory", "orders"],
+      "trigger": {
+        "any_keywords": ["rollback", "reservation", "persistence fails", "inventory"]
+      },
+      "priority": 30,
+      "activation_stage": "planner",
+      "risk_level": "low",
+      "task_family": "bug_fix.transactional_rollback",
+      "planner_hints": []
+    },
+    {
+      "id": "memory_profile_test_generation_repo_entrypoint_reuse",
+      "layer": "task_family_profiles",
+      "title": "Test Generation Repo Entrypoint Reuse",
+      "task_types": ["test_generation"],
+      "subsystems": ["tests"],
+      "trigger": {
+        "any_keywords": ["test", "api", "checkout", "order", "quote"]
+      },
+      "priority": 40,
+      "activation_stage": "retry",
+      "risk_level": "low",
+      "task_family": "test_generation.repo_entrypoint_reuse",
+      "planner_hints": []
+    }
+  ]
+}

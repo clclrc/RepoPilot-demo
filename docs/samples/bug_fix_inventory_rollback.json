@@ -1,0 +1,38 @@
+{
+  "sample_id": "bug_fix_inventory_rollback",
+  "task_id": "bug_fix_v3_01_partial_reservation_rollback",
+  "title": "Rollback inventory when order persistence fails",
+  "sample_type": "public_replay",
+  "source": "Derived from a successful live RepoPilot run against the frozen benchmark target, then sanitized for public replay.",
+  "repo": "examples/demo_shop_repo",
+  "demo_repo": "examples/demo_shop_repo",
+  "live_target_repo": "benchmarks/targets/demo_shop_repo_base",
+  "agent_mode": "single",
+  "task_type": "bug_fix",
+  "final_status": "passed",
+  "retry_count": 1,
+  "task": "Fix the order submission flow so reserved inventory is restored when order persistence fails mid-transaction.",
+  "goal": "Restore inventory and prevent partial persistence when save_order fails.",
+  "selected_files": [
+    "app/api/routers/checkout.py",
+    "app/services/checkout_service.py",
+    "app/repositories/inventory_repository.py",
+    "app/repositories/order_repository.py",
+    "tests/integration/test_order_flow.py",
+    "tests/services/test_checkout_service.py",
+    "app/serializers/quote_serializer.py",
+    "app/schemas/checkout.py"
+  ],
+  "patch_summary": "After one failed validation pass, RepoPilot repaired the transactional rollback path in checkout_service and also closed a missing shipping_fee contract gap surfaced by the retry loop.",
+  "files_changed": [
+    "app/services/checkout_service.py",
+    "app/serializers/quote_serializer.py",
+    "app/schemas/checkout.py"
+  ],
+  "validation": {
+    "command": "python -m pytest tests/integration/test_order_flow.py tests/services/test_checkout_service.py -q",
+    "exit_code": 0,
+    "summary": "6 tests passed after the retry-driven repair."
+  },
+  "final_summary": "Live run passed after one retry. The first validation exposed an existing quote contract failure, so RepoPilot broadened context, added the missing shipping_fee fields, and wrapped order persistence with inventory release logic to prevent reserved stock drift when save_order fails."
+}

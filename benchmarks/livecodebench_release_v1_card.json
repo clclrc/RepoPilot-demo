@@ -1,0 +1,48 @@
+{
+  "benchmark": "LiveCodeBench release_v1",
+  "reported_metric": "clean pass rate",
+  "final_result": {
+    "passed": 296,
+    "total": 400,
+    "failed": 104,
+    "errored": 0,
+    "pass_rate": 0.74
+  },
+  "provenance": {
+    "full_run": {
+      "run_name": "release_v1_full_run",
+      "passed": 232,
+      "failed": 76,
+      "errored": 92,
+      "pass_rate": 0.58
+    },
+    "rerun_nonpassed": {
+      "run_name": "release_v1_rerun_nonpassed",
+      "passed": 272,
+      "failed": 82,
+      "errored": 46,
+      "pass_rate": 0.68
+    },
+    "rerun_siliconflow_errors_only": {
+      "run_name": "release_v1_rerun_siliconflow_errors_only",
+      "processed": 46,
+      "passed": 4,
+      "failed": 41,
+      "errored": 1,
+      "pass_rate": 0.087
+    }
+  },
+  "baseline": {
+    "name": "Qwen Code codegen-style baseline",
+    "passed": 247,
+    "total": 400,
+    "failed": 110,
+    "errored": 43,
+    "pass_rate": 0.6175,
+    "optimistic_upper_bound_if_all_errors_passed": 0.725
+  },
+  "notes": [
+    "The final 74.0% figure is a merged clean result, not a single raw directory summary.",
+    "Only the compact provenance card is included in this public repository; raw rerun artifacts remain private."
+  ]
+}

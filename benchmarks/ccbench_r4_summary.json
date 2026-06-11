@@ -1,0 +1,30 @@
+{
+  "expected_task_count": 187,
+  "observed_task_count": 187,
+  "coverage_ok": true,
+  "passed": 116,
+  "failed": 29,
+  "errored": 42,
+  "pass_rate": 0.6203,
+  "avg_patch_attempts": 1.075,
+  "avg_retry_count": 0.267,
+  "failure_modes": {
+    "arch_mismatch": 31,
+    "verifier_fail": 28,
+    "runtime_exception": 4,
+    "json_parse": 3,
+    "timeout": 3,
+    "validation_timeout": 2
+  },
+  "failure_layers": {
+    "environment": 31,
+    "solver": 28,
+    "orchestration": 7,
+    "inference_protocol": 3,
+    "validation": 2
+  },
+  "task_types": {
+    "feature_add": 149,
+    "unknown": 38
+  }
+}

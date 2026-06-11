@@ -1,0 +1,50 @@
+{
+  "entries": [
+    {
+      "id": "memory_response_projection_order_detail",
+      "layer": "repo_patterns",
+      "title": "Order Detail Response Projection",
+      "task_types": ["feature_add", "bug_fix"],
+      "subsystems": ["orders", "audit", "serialization", "fulfillment"],
+      "trigger": {
+        "any_keywords": ["order detail", "audit_event_count", "audit_event_types", "warehouse_region", "fulfillment eta"]
+      },
+      "priority": 10,
+      "activation_stage": "retry",
+      "risk_level": "high",
+      "requires_evidence": true,
+      "positive_evidence": [
+        "order detail",
+        "serialize_order",
+        "orderresponse",
+        "audit_event_count",
+        "audit_event_types",
+        "warehouse_region",
+        "fulfillment eta",
+        "keyerror"
+      ],
+      "suggested_files": [
+        "app/api/routers/orders.py",
+        "app/services/order_service.py",
+        "app/services/audit_service.py",
+        "app/repositories/audit_repository.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "search_queries": [
+        "get_order_detail",
+        "serialize_order",
+        "OrderResponse"
+      ],
+      "planner_hints": [],
+      "retry_hints": [
+        "Source the missing field, aggregate it in get_order_detail, project it in serialize_order, and expose it in OrderResponse together."
+      ],
+      "constraints": {
+        "retry_only": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,507 @@
+{
+  "dataset_name": "repopilot_demo_shop_phase1",
+  "schema_version": "3.0",
+  "repo_path": "benchmarks/targets/demo_shop_repo_base",
+  "default_command": "python -m pytest -q",
+  "task_fields": [
+    "id",
+    "enabled",
+    "task_type",
+    "title",
+    "description",
+    "difficulty",
+    "tags",
+    "expected_status",
+    "recommended_command",
+    "target_files",
+    "acceptance_criteria",
+    "success_tests",
+    "notes",
+    "subsystem",
+    "validation_scope",
+    "requires_cross_layer_fix",
+    "risk_points",
+    "regression_related_files",
+    "first_pass_risk",
+    "cross_subsystems",
+    "likely_missed_on_first_pass",
+    "transactional",
+    "requires_state_rollback"
+  ],
+  "tasks": [
+    {
+      "id": "feature_add_v3_01_quote_breakdown_exposes_shipping_line",
+      "enabled": true,
+      "task_type": "feature_add",
+      "title": "Expose shipping line in quote breakdown",
+      "description": "Extend POST /checkout/quote so the response includes shipping_fee for both default and tiered quote flows.",
+      "difficulty": "hard",
+      "tags": ["checkout", "pricing", "serializer", "api", "feature-add"],
+      "expected_status": "missing",
+      "recommended_command": "python -m pytest tests/api/test_checkout_api.py tests/services/test_checkout_service.py -q",
+      "target_files": [
+        "app/api/routers/checkout.py",
+        "app/services/checkout_service.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py",
+        "tests/api/test_checkout_api.py",
+        "tests/services/test_checkout_service.py"
+      ],
+      "acceptance_criteria": [
+        "Quote responses include shipping_fee.",
+        "Tiered quote flows preserve correct subtotal, discount, shipping_fee, and final_total.",
+        "API and service quote tests pass."
+      ],
+      "success_tests": [
+        "tests/api/test_checkout_api.py::test_quote_checkout_exposes_shipping_fee",
+        "tests/services/test_checkout_service.py::test_build_quote_exposes_shipping_fee_for_tiered_quotes"
+      ],
+      "notes": "This is a serializer-heavy feature task intended to punish partial first-pass context.",
+      "subsystem": "checkout_quote",
+      "validation_scope": "mixed",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["schema drift", "serializer-only partial fix", "incorrect final_total formatting"],
+      "regression_related_files": [
+        "app/api/routers/checkout.py",
+        "app/services/checkout_service.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py",
+        "tests/api/test_checkout_api.py",
+        "tests/services/test_checkout_service.py"
+      ],
+      "first_pass_risk": "high",
+      "cross_subsystems": ["checkout", "pricing", "serialization"],
+      "likely_missed_on_first_pass": ["app/serializers/quote_serializer.py", "app/schemas/checkout.py"],
+      "transactional": false,
+      "requires_state_rollback": false
+    },
+    {
+      "id": "feature_add_v3_02_order_detail_includes_audit_count",
+      "enabled": true,
+      "task_type": "feature_add",
+      "title": "Expose audit event count on order detail",
+      "description": "Extend GET /orders/{order_id} so the response includes audit_event_count derived from audit events linked to the order.",
+      "difficulty": "hard",
+      "tags": ["orders", "audit", "serializer", "api", "feature-add"],
+      "expected_status": "missing",
+      "recommended_command": "python -m pytest tests/api/test_orders_api.py tests/services/test_order_service.py -q",
+      "target_files": [
+        "app/api/routers/orders.py",
+        "app/services/order_service.py",
+        "app/services/audit_service.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "acceptance_criteria": [
+        "Order detail responses include audit_event_count.",
+        "audit_event_count reflects events already recorded for the order.",
+        "Order API and service tests pass."
+      ],
+      "success_tests": [
+        "tests/api/test_orders_api.py::test_get_order_detail_exposes_audit_event_count",
+        "tests/services/test_order_service.py::test_get_order_detail_exposes_audit_event_count"
+      ],
+      "notes": "This is a cross-subsystem projection task spanning order service, audit service, serializer, and schema.",
+      "subsystem": "order_detail",
+      "validation_scope": "mixed",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["service-only patch", "serializer drift", "schema mismatch"],
+      "regression_related_files": [
+        "app/api/routers/orders.py",
+        "app/services/order_service.py",
+        "app/services/audit_service.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "first_pass_risk": "high",
+      "cross_subsystems": ["orders", "audit", "serialization"],
+      "likely_missed_on_first_pass": ["app/services/audit_service.py", "app/serializers/order_serializer.py"],
+      "transactional": false,
+      "requires_state_rollback": false
+    },
+    {
+      "id": "bug_fix_v3_01_partial_reservation_rollback",
+      "enabled": true,
+      "task_type": "bug_fix",
+      "title": "Rollback inventory when order persistence fails",
+      "description": "Fix the order submission flow so reserved inventory is restored when order persistence fails mid-transaction.",
+      "difficulty": "hard",
+      "tags": ["checkout", "inventory", "orders", "rollback", "bug-fix"],
+      "expected_status": "failing",
+      "recommended_command": "python -m pytest tests/integration/test_order_flow.py tests/services/test_checkout_service.py -q",
+      "target_files": [
+        "app/api/routers/checkout.py",
+        "app/services/checkout_service.py",
+        "app/repositories/inventory_repository.py",
+        "app/repositories/order_repository.py",
+        "tests/integration/test_order_flow.py",
+        "tests/services/test_checkout_service.py"
+      ],
+      "acceptance_criteria": [
+        "Failed order persistence does not leave inventory reserved.",
+        "No extra order is persisted when persistence fails.",
+        "Checkout integration tests pass."
+      ],
+      "success_tests": [
+        "tests/integration/test_order_flow.py::test_submit_order_surfaces_persistence_failure",
+        "tests/integration/test_order_flow.py::test_submit_order_does_not_append_order_on_persistence_failure"
+      ],
+      "notes": "This is the first transactional rollback bug in V3 and should force repository-aware repair.",
+      "subsystem": "order_submission",
+      "validation_scope": "integration",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["inventory drift", "missing rollback", "partial persistence"],
+      "regression_related_files": [
+        "app/api/routers/checkout.py",
+        "app/services/checkout_service.py",
+        "app/repositories/inventory_repository.py",
+        "app/repositories/order_repository.py",
+        "tests/integration/test_order_flow.py"
+      ],
+      "first_pass_risk": "high",
+      "cross_subsystems": ["orders", "inventory", "checkout"],
+      "likely_missed_on_first_pass": [
+        "app/repositories/inventory_repository.py",
+        "app/repositories/order_repository.py"
+      ],
+      "transactional": true,
+      "requires_state_rollback": true
+    },
+    {
+      "id": "bug_fix_v3_02_fulfillment_region_fallback",
+      "enabled": true,
+      "task_type": "bug_fix",
+      "title": "Fix fulfillment ETA region fallback",
+      "description": "Fix fulfillment ETA calculation so unsupported warehouse regions use the correct fallback ETA in order detail responses.",
+      "difficulty": "medium",
+      "tags": ["orders", "policy", "serialization", "bug-fix"],
+      "expected_status": "failing",
+      "recommended_command": "python -m pytest tests/api/test_orders_api.py tests/services/test_order_service.py -q",
+      "target_files": [
+        "app/policies/fulfillment_policy.py",
+        "app/serializers/order_serializer.py",
+        "app/services/order_service.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "acceptance_criteria": [
+        "Unsupported warehouse regions use the agreed fallback ETA.",
+        "Order service and API expose the same ETA value.",
+        "Order detail tests pass."
+      ],
+      "success_tests": [
+        "tests/api/test_orders_api.py::test_get_order_detail_uses_region_fallback_eta",
+        "tests/services/test_order_service.py::test_get_order_detail_uses_region_fallback_eta"
+      ],
+      "notes": "A smaller policy-plus-serializer bug intended to create adjacent failure noise for order detail tasks.",
+      "subsystem": "fulfillment_eta",
+      "validation_scope": "mixed",
+      "requires_cross_layer_fix": false,
+      "risk_points": ["policy-only mismatch", "serializer drift", "wrong fallback constant"],
+      "regression_related_files": [
+        "app/policies/fulfillment_policy.py",
+        "app/serializers/order_serializer.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "first_pass_risk": "medium",
+      "cross_subsystems": ["orders", "policy", "serialization"],
+      "likely_missed_on_first_pass": ["app/policies/fulfillment_policy.py"],
+      "transactional": false,
+      "requires_state_rollback": false
+    },
+    {
+      "id": "test_generation_v3_01_cancel_order_flow_tests",
+      "enabled": true,
+      "task_type": "test_generation",
+      "title": "Create cancel-order flow tests",
+      "description": "Create tests covering cancel order, inventory release, and audit event creation without weakening the intended order lifecycle behavior.",
+      "difficulty": "hard",
+      "tags": ["orders", "audit", "inventory", "integration", "test-generation"],
+      "expected_status": "missing",
+      "recommended_command": "python -m pytest tests/integration/test_cancel_order_flow.py tests/services/test_order_service.py -q",
+      "target_files": [
+        "tests/integration/test_cancel_order_flow.py",
+        "tests/services/test_order_service.py",
+        "app/services/order_service.py",
+        "app/services/audit_service.py",
+        "app/repositories/inventory_repository.py",
+        "app/repositories/order_repository.py"
+      ],
+      "acceptance_criteria": [
+        "Cancel order tests cover lifecycle state change, stock release, and audit event creation.",
+        "Generated tests reflect the target lifecycle behavior rather than current bugs.",
+        "If tests expose bugs, fix code instead of weakening assertions."
+      ],
+      "success_tests": [],
+      "notes": "This task should force multi-subsystem assertions in one generated test flow.",
+      "subsystem": "order_lifecycle",
+      "validation_scope": "integration",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["missing audit assertions", "weak lifecycle checks", "inventory release bug encoded as correct"],
+      "regression_related_files": [
+        "tests/integration/test_cancel_order_flow.py",
+        "tests/services/test_order_service.py",
+        "app/services/order_service.py",
+        "app/services/audit_service.py",
+        "app/repositories/inventory_repository.py",
+        "app/repositories/order_repository.py"
+      ],
+      "first_pass_risk": "high",
+      "cross_subsystems": ["orders", "inventory", "audit"],
+      "likely_missed_on_first_pass": [
+        "app/services/audit_service.py",
+        "app/repositories/inventory_repository.py"
+      ],
+      "transactional": true,
+      "requires_state_rollback": true
+    },
+    {
+      "id": "test_generation_v3_02_checkout_tier_quote_tests",
+      "enabled": true,
+      "task_type": "test_generation",
+      "title": "Create tiered quote contract tests",
+      "description": "Create API and service tests covering customer_tier quote behavior without encoding current response omissions as correct behavior.",
+      "difficulty": "hard",
+      "tags": ["checkout", "pricing", "serializer", "test-generation"],
+      "expected_status": "missing",
+      "recommended_command": "python -m pytest tests/api/test_checkout_tiers_api.py tests/services/test_checkout_tier_service.py -q",
+      "target_files": [
+        "tests/api/test_checkout_tiers_api.py",
+        "tests/services/test_checkout_tier_service.py",
+        "app/services/checkout_service.py",
+        "app/services/pricing_service.py",
+        "app/serializers/quote_serializer.py"
+      ],
+      "acceptance_criteria": [
+        "Generated tests cover at least one non-standard customer tier.",
+        "Tests assert discount, shipping_fee, and final_total together.",
+        "If the tests expose missing quote fields, fix code instead of weakening assertions."
+      ],
+      "success_tests": [],
+      "notes": "This task is designed to make test generation touch pricing plus serializer behavior in the same pass.",
+      "subsystem": "checkout_quote",
+      "validation_scope": "mixed",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["missing file creation", "weak quote assertions", "serializer omissions treated as expected"],
+      "regression_related_files": [
+        "tests/api/test_checkout_tiers_api.py",
+        "tests/services/test_checkout_tier_service.py",
+        "app/services/checkout_service.py",
+        "app/services/pricing_service.py",
+        "app/serializers/quote_serializer.py"
+      ],
+      "first_pass_risk": "high",
+      "cross_subsystems": ["checkout", "pricing", "serialization"],
+      "likely_missed_on_first_pass": [
+        "app/serializers/quote_serializer.py"
+      ],
+      "transactional": false,
+      "requires_state_rollback": false
+    },
+    {
+      "id": "feature_add_v3_03_order_detail_includes_warehouse_region",
+      "enabled": true,
+      "task_type": "feature_add",
+      "title": "Expose warehouse_region on order detail",
+      "description": "Extend GET /orders/{order_id} so order detail responses include warehouse_region from the persisted order.",
+      "difficulty": "medium",
+      "tags": ["orders", "projection", "serializer", "api", "feature-add"],
+      "expected_status": "missing",
+      "recommended_command": "python -m pytest tests/api/test_orders_api.py::test_get_order_detail_exposes_warehouse_region tests/services/test_order_service.py::test_get_order_detail_exposes_warehouse_region -q",
+      "target_files": [
+        "app/api/routers/orders.py",
+        "app/services/order_service.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "acceptance_criteria": [
+        "Order detail responses include warehouse_region.",
+        "warehouse_region matches the persisted order data.",
+        "API and service projection tests pass."
+      ],
+      "success_tests": [
+        "tests/api/test_orders_api.py::test_get_order_detail_exposes_warehouse_region",
+        "tests/services/test_order_service.py::test_get_order_detail_exposes_warehouse_region"
+      ],
+      "notes": "A focused response projection task meant to validate the order-detail repair pattern on a field that already exists on the order record.",
+      "subsystem": "order_detail_projection",
+      "validation_scope": "mixed",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["serializer drift", "schema omission", "response_model truncation"],
+      "regression_related_files": [
+        "app/api/routers/orders.py",
+        "app/services/order_service.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "first_pass_risk": "medium",
+      "cross_subsystems": ["orders", "serialization", "api"],
+      "likely_missed_on_first_pass": [
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py"
+      ],
+      "transactional": false,
+      "requires_state_rollback": false
+    },
+    {
+      "id": "feature_add_v3_04_order_detail_includes_audit_event_types",
+      "enabled": true,
+      "task_type": "feature_add",
+      "title": "Expose audit_event_types on order detail",
+      "description": "Extend GET /orders/{order_id} so order detail responses include audit_event_types derived from existing audit events for that order.",
+      "difficulty": "hard",
+      "tags": ["orders", "audit", "projection", "serializer", "api", "feature-add"],
+      "expected_status": "missing",
+      "recommended_command": "python -m pytest tests/api/test_orders_api.py::test_get_order_detail_exposes_audit_event_types tests/services/test_order_service.py::test_get_order_detail_exposes_audit_event_types -q",
+      "target_files": [
+        "app/api/routers/orders.py",
+        "app/services/order_service.py",
+        "app/services/audit_service.py",
+        "app/repositories/audit_repository.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "acceptance_criteria": [
+        "Order detail responses include audit_event_types.",
+        "audit_event_types reflects the existing audit events for the order in order.",
+        "API and service projection tests pass."
+      ],
+      "success_tests": [
+        "tests/api/test_orders_api.py::test_get_order_detail_exposes_audit_event_types",
+        "tests/services/test_order_service.py::test_get_order_detail_exposes_audit_event_types"
+      ],
+      "notes": "This is a same-family order-detail projection task that forces the agent to source a response field from audit data rather than the order record itself.",
+      "subsystem": "order_detail_projection",
+      "validation_scope": "mixed",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["missing data aggregation", "serializer drift", "schema omission", "response_model truncation"],
+      "regression_related_files": [
+        "app/api/routers/orders.py",
+        "app/services/order_service.py",
+        "app/services/audit_service.py",
+        "app/repositories/audit_repository.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "first_pass_risk": "high",
+      "cross_subsystems": ["orders", "audit", "serialization", "api"],
+      "likely_missed_on_first_pass": [
+        "app/services/audit_service.py",
+        "app/repositories/audit_repository.py",
+        "app/schemas/order.py"
+      ],
+      "transactional": false,
+      "requires_state_rollback": false
+    },
+    {
+      "id": "feature_add_v3_05_quote_breakdown_exposes_shipping_fee_for_default_mouse",
+      "enabled": true,
+      "task_type": "feature_add",
+      "title": "Expose shipping line for default mouse quote",
+      "description": "Extend POST /checkout/quote so default-tier quotes for ms-01 include shipping_fee and final_total in both API and service responses.",
+      "difficulty": "medium",
+      "tags": ["checkout", "serializer", "schema", "feature-add", "quote-contract"],
+      "expected_status": "missing",
+      "recommended_command": "python -m pytest tests/api/test_checkout_api.py::test_quote_checkout_exposes_shipping_fee_for_default_mouse tests/services/test_checkout_service.py::test_build_quote_exposes_shipping_fee_for_default_mouse -q",
+      "target_files": [
+        "app/api/routers/checkout.py",
+        "app/services/checkout_service.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py",
+        "tests/api/test_checkout_api.py",
+        "tests/services/test_checkout_service.py"
+      ],
+      "acceptance_criteria": [
+        "Default-tier ms-01 quote responses include shipping_fee.",
+        "Default-tier ms-01 quote responses include the correct final_total.",
+        "API and service tests stay aligned on the same quote contract."
+      ],
+      "success_tests": [
+        "tests/api/test_checkout_api.py::test_quote_checkout_exposes_shipping_fee_for_default_mouse",
+        "tests/services/test_checkout_service.py::test_build_quote_exposes_shipping_fee_for_default_mouse"
+      ],
+      "notes": "A quote serializer/schema transfer task that reuses an existing seeded sample instead of the original kb-01 gold path.",
+      "subsystem": "checkout_quote",
+      "validation_scope": "mixed",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["serializer omission", "schema drift", "default-tier path ignored"],
+      "regression_related_files": [
+        "app/api/routers/checkout.py",
+        "app/services/checkout_service.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py",
+        "tests/api/test_checkout_api.py",
+        "tests/services/test_checkout_service.py"
+      ],
+      "first_pass_risk": "medium",
+      "cross_subsystems": ["checkout", "serialization", "api"],
+      "likely_missed_on_first_pass": [
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py"
+      ],
+      "transactional": false,
+      "requires_state_rollback": false
+    },
+    {
+      "id": "test_generation_v3_03_notebook_silver_quote_tests",
+      "enabled": true,
+      "task_type": "test_generation",
+      "title": "Create notebook silver quote contract tests",
+      "description": "Create API and service tests for an nb-01 silver quote, using seeded prices and a self-consistent quote contract instead of copying an unrelated tier's values.",
+      "difficulty": "hard",
+      "tags": ["checkout", "pricing", "serializer", "test-generation", "quote-contract"],
+      "expected_status": "missing",
+      "recommended_command": "python -m pytest tests/api/test_checkout_notebook_tiers_api.py tests/services/test_checkout_notebook_tier_service.py -q",
+      "target_files": [
+        "tests/api/test_checkout_notebook_tiers_api.py",
+        "tests/services/test_checkout_notebook_tier_service.py",
+        "app/services/checkout_service.py",
+        "app/services/pricing_service.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py"
+      ],
+      "acceptance_criteria": [
+        "Generated tests cover nb-01 with customer_tier=silver.",
+        "Tests assert subtotal, discount, shipping_fee, and final_total together using a self-consistent quote contract.",
+        "If quote fields are missing, fix code instead of weakening assertions."
+      ],
+      "success_tests": [],
+      "notes": "A transfer test for quote_contract_repair that changes both the seeded product and the non-standard tier sample.",
+      "subsystem": "checkout_quote",
+      "validation_scope": "mixed",
+      "requires_cross_layer_fix": true,
+      "risk_points": ["missing file creation", "copied tier values", "formula drift", "serializer omissions treated as expected"],
+      "regression_related_files": [
+        "tests/api/test_checkout_notebook_tiers_api.py",
+        "tests/services/test_checkout_notebook_tier_service.py",
+        "app/services/checkout_service.py",
+        "app/services/pricing_service.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py"
+      ],
+      "first_pass_risk": "high",
+      "cross_subsystems": ["checkout", "pricing", "serialization"],
+      "likely_missed_on_first_pass": [
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py",
+        "tests/conftest.py",
+        "app/data/seed.py"
+      ],
+      "transactional": false,
+      "requires_state_rollback": false
+    }
+  ]
+}

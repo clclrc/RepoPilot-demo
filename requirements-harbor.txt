@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# RepoPilot's Harbor adapter is optional in this public demo repository.
+# Install Harbor from its upstream project before using repopilot_harbor/.

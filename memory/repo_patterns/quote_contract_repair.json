@@ -1,0 +1,60 @@
+{
+  "entries": [
+    {
+      "id": "memory_quote_contract_repair",
+      "layer": "repo_patterns",
+      "title": "Quote Contract Repair",
+      "task_types": ["feature_add", "bug_fix", "test_generation"],
+      "subsystems": ["checkout", "pricing", "serialization"],
+      "trigger": {
+        "any_keywords": ["quote", "shipping_fee", "customer_tier", "final_total", "discount", "tiered"]
+      },
+      "priority": 20,
+      "activation_stage": "retry",
+      "risk_level": "high",
+      "requires_evidence": true,
+      "positive_evidence": [
+        "shipping_fee",
+        "final_total",
+        "serialize_quote",
+        "checkoutquoteresponse",
+        "quote_serializer",
+        "schemas/checkout",
+        "keyerror"
+      ],
+      "negative_evidence": [
+        "contract overreach",
+        "wrong root cause"
+      ],
+      "suggested_files": [
+        "app/domain/checkout_quote.py",
+        "app/services/checkout_service.py",
+        "app/services/pricing_service.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py",
+        "app/repositories/catalog_repository.py",
+        "app/data/seed.py",
+        "tests/api/test_checkout_api.py",
+        "tests/services/test_checkout_service.py"
+      ],
+      "search_queries": [
+        "build_quote_summary",
+        "serialize_quote",
+        "shipping_fee",
+        "final_total"
+      ],
+      "planner_hints": [],
+      "retry_hints": [
+        "Apply quote_contract_repair only when failure evidence points to serializer/schema/service quote drift.",
+        "For missing quote response fields, update checkout_service output, serialize_quote, and CheckoutQuoteResponse schema; do not touch pricing constants or domain helpers unless validation explicitly names those layers.",
+        "Do not submit a domain-helper-only quote patch when validation failures are KeyError or missing response fields.",
+        "Keep build_quote_summary ownership, checkout_service call sites, serializer, and CheckoutQuoteResponse aligned in the same patch.",
+        "Preserve self-consistent quote arithmetic: final_total = subtotal - discount + shipping_fee."
+      ],
+      "constraints": {
+        "defer_in_test_generation_until_failure_evidence": true,
+        "retry_only": true
+      }
+    }
+  ]
+}

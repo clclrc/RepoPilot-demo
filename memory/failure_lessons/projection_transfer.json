@@ -1,0 +1,34 @@
+{
+  "entries": [
+    {
+      "id": "memory_eval_projection_transfer",
+      "layer": "failure_lessons",
+      "title": "Projection Transfer Lessons",
+      "task_types": ["feature_add", "bug_fix"],
+      "subsystems": ["orders", "audit", "serialization"],
+      "trigger": {
+        "any_keywords": ["order detail", "audit_event_count", "audit_event_types", "warehouse_region", "fulfillment eta"],
+        "all_keywords": ["order"]
+      },
+      "priority": 20,
+      "activation_stage": "retry",
+      "risk_level": "high",
+      "requires_evidence": true,
+      "positive_evidence": [
+        "order detail",
+        "serialize_order",
+        "orderresponse",
+        "audit_event_count",
+        "audit_event_types",
+        "warehouse_region",
+        "fulfillment eta"
+      ],
+      "retry_hints": [
+        "Order projection failures often miss serializer/schema layers on first pass; include them before retrying."
+      ],
+      "constraints": {
+        "retry_only": true
+      }
+    }
+  ]
+}

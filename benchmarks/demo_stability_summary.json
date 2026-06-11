@@ -1,0 +1,268 @@
+{
+  "overall": {
+    "rounds": 2,
+    "total_task_runs": 24,
+    "tasks_per_round": 12,
+    "rounds_all_passed": 0,
+    "total": 24,
+    "passed": 20,
+    "failed": 4,
+    "pass_rate": 83.33,
+    "first_pass_rate": 45.83,
+    "avg_retry_count": 0.75,
+    "avg_elapsed_seconds": 28.982,
+    "failure_categories": {
+      "assertion_failure": 4,
+      "none": 20
+    }
+  },
+  "by_task": {
+    "bug_fix_v2_01_repository_not_found_normalization": {
+      "title": "Normalize missing-item handling",
+      "difficulty": "medium",
+      "task_type": "bug_fix",
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "pass_rate": 0.0,
+      "first_pass_rate": 0.0,
+      "avg_retry_count": 2.0,
+      "avg_elapsed_seconds": 42.252,
+      "failure_categories": {
+        "assertion_failure": 2
+      }
+    },
+    "bug_fix_v2_02_price_rounding_precision": {
+      "title": "Fix integer price formatting",
+      "difficulty": "medium",
+      "task_type": "bug_fix",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 0.0,
+      "avg_retry_count": 1.0,
+      "avg_elapsed_seconds": 13.607,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "bug_fix_v2_03_summary_out_of_stock_count": {
+      "title": "Fix out-of-stock summary counts",
+      "difficulty": "medium",
+      "task_type": "bug_fix",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 100.0,
+      "avg_retry_count": 0.0,
+      "avg_elapsed_seconds": 6.81,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "bug_fix_v2_04_blank_category_validation": {
+      "title": "Reject blank categories on create",
+      "difficulty": "hard",
+      "task_type": "bug_fix",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 100.0,
+      "avg_retry_count": 0.0,
+      "avg_elapsed_seconds": 12.064,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "feature_add_v2_01_items_sort_by_field": {
+      "title": "Add sort_by query support",
+      "difficulty": "medium",
+      "task_type": "feature_add",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 0.0,
+      "avg_retry_count": 1.5,
+      "avg_elapsed_seconds": 69.651,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "feature_add_v2_02_items_category_filter": {
+      "title": "Add category filter support",
+      "difficulty": "medium",
+      "task_type": "feature_add",
+      "total": 2,
+      "passed": 0,
+      "failed": 2,
+      "pass_rate": 0.0,
+      "first_pass_rate": 0.0,
+      "avg_retry_count": 2.0,
+      "avg_elapsed_seconds": 76.562,
+      "failure_categories": {
+        "assertion_failure": 2
+      }
+    },
+    "feature_add_v2_03_items_in_stock_filter": {
+      "title": "Add in_stock filter support",
+      "difficulty": "medium",
+      "task_type": "feature_add",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 0.0,
+      "avg_retry_count": 1.0,
+      "avg_elapsed_seconds": 30.538,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "feature_add_v2_04_summary_category_filter": {
+      "title": "Add category-aware summary support",
+      "difficulty": "hard",
+      "task_type": "feature_add",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 100.0,
+      "avg_retry_count": 0.0,
+      "avg_elapsed_seconds": 28.722,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "test_generation_v2_01_repository_filter_tests": {
+      "title": "Add repository filter tests",
+      "difficulty": "medium",
+      "task_type": "test_generation",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 0.0,
+      "avg_retry_count": 1.0,
+      "avg_elapsed_seconds": 24.105,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "test_generation_v2_02_summary_service_tests": {
+      "title": "Add summary service tests",
+      "difficulty": "medium",
+      "task_type": "test_generation",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 100.0,
+      "avg_retry_count": 0.0,
+      "avg_elapsed_seconds": 10.887,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "test_generation_v2_03_summary_api_contract_tests": {
+      "title": "Add summary API contract tests",
+      "difficulty": "hard",
+      "task_type": "test_generation",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 100.0,
+      "avg_retry_count": 0.0,
+      "avg_elapsed_seconds": 11.701,
+      "failure_categories": {
+        "none": 2
+      }
+    },
+    "test_generation_v2_04_create_item_validation_contract_tests": {
+      "title": "Add create-item validation tests",
+      "difficulty": "hard",
+      "task_type": "test_generation",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 50.0,
+      "avg_retry_count": 0.5,
+      "avg_elapsed_seconds": 20.888,
+      "failure_categories": {
+        "none": 2
+      }
+    }
+  },
+  "by_task_type": {
+    "bug_fix": {
+      "total": 8,
+      "passed": 6,
+      "failed": 2,
+      "pass_rate": 75.0,
+      "first_pass_rate": 50.0,
+      "avg_retry_count": 0.75,
+      "avg_elapsed_seconds": 18.683,
+      "failure_categories": {
+        "assertion_failure": 2,
+        "none": 6
+      }
+    },
+    "feature_add": {
+      "total": 8,
+      "passed": 6,
+      "failed": 2,
+      "pass_rate": 75.0,
+      "first_pass_rate": 25.0,
+      "avg_retry_count": 1.12,
+      "avg_elapsed_seconds": 51.368,
+      "failure_categories": {
+        "assertion_failure": 2,
+        "none": 6
+      }
+    },
+    "test_generation": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 62.5,
+      "avg_retry_count": 0.38,
+      "avg_elapsed_seconds": 16.895,
+      "failure_categories": {
+        "none": 8
+      }
+    }
+  },
+  "by_difficulty": {
+    "hard": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "pass_rate": 100.0,
+      "first_pass_rate": 87.5,
+      "avg_retry_count": 0.12,
+      "avg_elapsed_seconds": 18.344,
+      "failure_categories": {
+        "none": 8
+      }
+    },
+    "medium": {
+      "total": 16,
+      "passed": 12,
+      "failed": 4,
+      "pass_rate": 75.0,
+      "first_pass_rate": 25.0,
+      "avg_retry_count": 1.06,
+      "avg_elapsed_seconds": 34.302,
+      "failure_categories": {
+        "assertion_failure": 4,
+        "none": 12
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "entries": [
+    {
+      "id": "memory_transactional_state_repair",
+      "layer": "repo_patterns",
+      "title": "Transactional State Repair",
+      "task_types": ["bug_fix", "test_generation"],
+      "subsystems": ["checkout", "inventory", "orders"],
+      "trigger": {
+        "any_keywords": ["rollback", "persistence fails", "reservation", "inventory", "cancel order"]
+      },
+      "priority": 15,
+      "activation_stage": "retry",
+      "risk_level": "high",
+      "requires_evidence": true,
+      "positive_evidence": [
+        "rollback",
+        "persistence fails",
+        "reservation",
+        "inventory",
+        "cancel order",
+        "partial persisted state"
+      ],
+      "suggested_files": [
+        "app/services/checkout_service.py",
+        "app/services/order_service.py",
+        "app/services/audit_service.py",
+        "app/repositories/inventory_repository.py",
+        "app/repositories/order_repository.py",
+        "app/repositories/audit_repository.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "app/policies/fulfillment_policy.py",
+        "tests/integration/test_order_flow.py",
+        "tests/integration/test_cancel_order_flow.py",
+        "tests/services/test_checkout_service.py",
+        "tests/services/test_order_service.py"
+      ],
+      "search_queries": [
+        "reserve_inventory",
+        "save_order",
+        "rollback"
+      ],
+      "planner_hints": [],
+      "retry_hints": [
+        "Preserve repository state consistency. If save_order fails after reserve_inventory in submit_order, release the reserved inventory and avoid appending a partial order.",
+        "For cancel_order, use existing repository/service entrypoints. Do not write tests that simulate rollback by raising an exception after cancel_order returns; rollback assertions must be tied to repository/service failure points.",
+        "If a generated test raises a synthetic exception after cancel_order has already returned successfully, rewrite or remove that test. Successful cancel_order should keep the cancellation.",
+        "For cancel_order success, release reserved inventory, mark the order canceled, and record an order_canceled audit event.",
+        "If validation also includes quote shipping_fee failures, fix app code through serialize_quote and CheckoutQuoteResponse instead of editing quote tests.",
+        "If validation also includes order detail projection failures, update get_order_detail, serialize_order, OrderResponse, audit lookup, and fulfillment region fallback together."
+      ],
+      "constraints": {
+        "retry_only": true
+      }
+    }
+  ]
+}

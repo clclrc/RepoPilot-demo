@@ -1,0 +1,37 @@
+{
+  "entries": [
+    {
+      "id": "memory_failure_quote_test_generation_regression",
+      "layer": "failure_lessons",
+      "title": "Quote Test Generation Regression Guardrail",
+      "task_types": ["test_generation"],
+      "subsystems": ["checkout", "pricing", "serialization", "tests"],
+      "trigger": {
+        "any_keywords": ["quote", "shipping_fee", "customer_tier", "final_total"]
+      },
+      "priority": 10,
+      "activation_stage": "retry",
+      "risk_level": "high",
+      "requires_evidence": true,
+      "positive_evidence": [
+        "shipping_fee",
+        "final_total",
+        "serialize_quote",
+        "checkoutquoteresponse",
+        "quote_serializer",
+        "schemas/checkout",
+        "keyerror"
+      ],
+      "planner_hints": [],
+      "retry_hints": [
+        "If quote tests fail on missing shipping_fee or final_total, do not stop at test edits; first update the response projection path: quote serializer and CheckoutQuoteResponse schema.",
+        "Only change checkout_service or pricing after confirming the missing field is not already present in the service quote payload.",
+        "Preserve the repository's public quote money format. If FastAPI reports string_type for subtotal, discount, shipping_fee, or final_total, convert those response values back to formatted strings instead of changing tests to floats.",
+        "Treat quote repair as deferred retry guidance, not a first-pass planner override, when the task is test_generation."
+      ],
+      "constraints": {
+        "retry_only": true
+      }
+    }
+  ]
+}

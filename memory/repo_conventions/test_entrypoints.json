@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "id": "memory_test_generation_entrypoints",
+      "layer": "repo_conventions",
+      "title": "Reuse Existing Test Entrypoints",
+      "task_types": ["test_generation"],
+      "subsystems": ["tests"],
+      "trigger": {
+        "any_keywords": ["test", "api", "quote", "order", "checkout"],
+        "file_keywords": ["tests/", "conftest.py"]
+      },
+      "priority": 5,
+      "activation_stage": "retry",
+      "risk_level": "low",
+      "suggested_files": [
+        "tests/conftest.py"
+      ],
+      "search_queries": [],
+      "planner_hints": [],
+      "retry_hints": [
+        "Do not create bypass API tests with TestClient(router); keep using the existing client/app entrypoint."
+      ]
+    }
+  ]
+}

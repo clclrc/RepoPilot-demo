@@ -1,0 +1,37 @@
+{
+  "sample_id": "feature_add_quote_breakdown",
+  "task_id": "feature_add_v3_01_quote_breakdown_exposes_shipping_line",
+  "title": "Expose shipping line in quote breakdown",
+  "sample_type": "public_replay",
+  "source": "Derived from a successful live RepoPilot run against the frozen benchmark target, then sanitized for public replay.",
+  "repo": "examples/demo_shop_repo",
+  "demo_repo": "examples/demo_shop_repo",
+  "live_target_repo": "benchmarks/targets/demo_shop_repo_base",
+  "agent_mode": "single",
+  "task_type": "feature_add",
+  "final_status": "passed",
+  "retry_count": 0,
+  "task": "Extend POST /checkout/quote so the response includes shipping_fee for both default and tiered quote flows.",
+  "goal": "Expose shipping_fee across checkout quote responses without breaking tiered pricing assertions.",
+  "selected_files": [
+    "app/api/routers/checkout.py",
+    "app/services/checkout_service.py",
+    "app/serializers/quote_serializer.py",
+    "app/schemas/checkout.py",
+    "tests/api/test_checkout_api.py",
+    "tests/services/test_checkout_service.py",
+    "app/services/pricing_service.py",
+    "app/domain/checkout_quote.py"
+  ],
+  "patch_summary": "Added shipping_fee to the checkout response contract by updating the schema and serializer used by both default and tiered quote flows.",
+  "files_changed": [
+    "app/schemas/checkout.py",
+    "app/serializers/quote_serializer.py"
+  ],
+  "validation": {
+    "command": "python -m pytest tests/api/test_checkout_api.py tests/services/test_checkout_service.py -q",
+    "exit_code": 0,
+    "summary": "6 tests passed in the live validation run."
+  },
+  "final_summary": "Live run passed on the first patch attempt. RepoPilot selected the checkout router, service, serializer, schema, and quote-related tests, then patched the public response contract so shipping_fee appears without disturbing subtotal, discount, or final_total assertions."
+}

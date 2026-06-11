@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "id": "memory_convention_order_projection_locations",
+      "layer": "repo_conventions",
+      "title": "Order Detail Projection File Locations",
+      "task_types": ["feature_add", "bug_fix", "test_generation"],
+      "subsystems": ["orders", "audit", "serialization", "fulfillment"],
+      "trigger": {
+        "any_keywords": ["order detail", "audit_event_count", "audit_event_types", "warehouse_region", "fulfillment eta"]
+      },
+      "priority": 15,
+      "activation_stage": "context",
+      "risk_level": "low",
+      "suggested_files": [
+        "app/services/order_service.py",
+        "app/serializers/order_serializer.py",
+        "app/schemas/order.py",
+        "tests/api/test_orders_api.py",
+        "tests/services/test_order_service.py"
+      ],
+      "search_queries": [
+        "get_order_detail",
+        "serialize_order"
+      ]
+    }
+  ]
+}

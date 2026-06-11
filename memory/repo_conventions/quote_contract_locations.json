@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "id": "memory_convention_quote_contract_locations",
+      "layer": "repo_conventions",
+      "title": "Quote Contract File Locations",
+      "task_types": ["feature_add", "bug_fix", "test_generation"],
+      "subsystems": ["checkout", "pricing", "serialization"],
+      "trigger": {
+        "any_keywords": ["quote", "shipping_fee", "customer_tier", "final_total", "discount"]
+      },
+      "priority": 10,
+      "activation_stage": "retry",
+      "risk_level": "low",
+      "negative_evidence": [
+        "contract overreach",
+        "wrong root cause"
+      ],
+      "suggested_files": [
+        "app/services/checkout_service.py",
+        "app/services/pricing_service.py",
+        "app/serializers/quote_serializer.py",
+        "app/schemas/checkout.py",
+        "tests/api/test_checkout_api.py",
+        "tests/services/test_checkout_service.py"
+      ],
+      "search_queries": [
+        "serialize_quote",
+        "CheckoutQuoteResponse"
+      ]
+    }
+  ]
+}
